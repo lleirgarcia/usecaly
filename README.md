@@ -1,4 +1,4 @@
-Caly# VoiceJournal - Life Progress Tracking
+# Caly — VoiceJournal for Life Progress Tracking
 
 A modern, AI-powered voice journaling app that helps users track their daily progress across 5 key life areas: Health, Money, Job, Sociability, and Mental Health. Users speak for 1-3 minutes about their day, and receive weekly/monthly insights that reveal the progress they don't see in themselves.
 
@@ -9,7 +9,7 @@ Caly transforms daily voice reflections into meaningful progress insights. The a
 - **Stay Aware**: Track daily progress across 5 key life areas
 - **See Progress**: Get weekly/monthly reports that reveal hidden progress
 - **Stay on Track**: Receive insights that help maintain momentum toward life goals
-- **Self-Discovery**: Uncover patterns and trends you might not notice in daily routine
+- **Self-Discovery**: Uncover patterns and trends you might not notice in your daily routine
 
 ## The 5 Key Life Areas
 
@@ -84,6 +84,40 @@ voice_journal_landing/
 1. Clone or download the project files
 2. Open `index.html` in your web browser
 3. The page is ready to use!
+
+## Despliegue en Vercel
+
+Este proyecto es un sitio estático (HTML/CSS/JS) y está listo para Vercel. La raíz del repo es el directorio a publicar y no requiere build.
+
+### Opción A: Conectar GitHub (recomendada)
+1. Sube el proyecto a un repo en GitHub (incluye `vercel.json`).
+2. En Vercel: New Project → importa tu repo.
+3. Configuración:
+   - Framework Preset: Other
+   - Build Command: (vacío)
+   - Output Directory: (vacío)
+   - Root Directory: raíz del repo
+4. Deploy. Cada `git push` a `main` (o a la rama seleccionada) desplegará automáticamente.
+
+### Opción B: Vercel CLI
+Requiere login la primera vez.
+
+```bash
+npm i -g vercel
+vercel login
+# Desde la carpeta del proyecto
+vercel --prod --confirm
+# O especificando ruta absoluta en macOS
+# vercel --cwd "/Users/lleirgarcia/github_projects/voice_journal_landing" --prod --confirm
+```
+
+### Publicar cambios
+- Con GitHub: haz commit y `git push` a la rama conectada; Vercel creará un nuevo deployment.
+- Con CLI: vuelve a ejecutar `vercel --prod --confirm` desde la raíz del proyecto.
+
+### Notas
+- `vercel.json` incluye `"cleanUrls": true`, por lo que `/features` resolverá `features.html` y rutas similares sin extensión.
+- Las rutas relativas usadas en `blog/` funcionan en producción siempre que se respete la estructura de carpetas.
 
 ## Customization
 

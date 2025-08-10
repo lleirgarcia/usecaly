@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function() {
           });
 
           if (res.ok) {
-            showNotification('Thanks! We will contact you soon.', 'success');
+            showNotification('Thank you! We\'ll be in touch soon.', 'success');
             form.reset();
           } else {
             showNotification('Something went wrong. Please try again.', 'error');
@@ -254,15 +254,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Add parallax effect to hero section
+    // Remove parallax effect on hero section to prevent content shifting on scroll
     const hero = document.querySelector('.hero');
     const heroContent = document.querySelector('.hero-content');
     
     if (hero && heroContent) {
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.5;
-            heroContent.style.transform = `translateY(${rate}px)`;
-        });
+        heroContent.style.transform = 'none';
     }
 });
